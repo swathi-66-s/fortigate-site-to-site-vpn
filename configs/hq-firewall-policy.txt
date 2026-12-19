@@ -1,0 +1,24 @@
+# HQ FortiGate — Firewall policies for LAN <-> VPN tunnel traffic
+
+config firewall policy
+    edit 0
+        set name "HQ-to-Branch-out"
+        set srcintf "port2"
+        set dstintf "HQ-to-Branch"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+    next
+    edit 0
+        set name "HQ-to-Branch-in"
+        set srcintf "HQ-to-Branch"
+        set dstintf "port2"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+    next
+end

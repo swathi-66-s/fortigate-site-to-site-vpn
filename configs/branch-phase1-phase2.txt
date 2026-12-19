@@ -1,0 +1,31 @@
+# Branch FortiGate — IPsec Phase 1 and Phase 2 configuration
+# Pre-shared key redacted before publishing
+
+config vpn ipsec phase1-interface
+    edit "Branch-to-HQ"
+        set interface "port1"
+        set ike-version 2
+        set peertype any
+        set net-device disable
+        set proposal aes256-sha256
+        set remote-gw 192.168.72.128
+        set psksecret ********
+    next
+end
+
+config vpn ipsec phase2-interface
+    edit "Branch-to-HQ"
+        set phase1name "Branch-to-HQ"
+        set proposal aes256-sha256
+        set src-subnet 192.168.50.0 255.255.255.0
+        set dst-subnet 192.168.136.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+
+config router static
+    edit 0
+        set dst 192.168.136.0 255.255.255.0
+        set device "Branch-to-HQ"
+    next
+end
